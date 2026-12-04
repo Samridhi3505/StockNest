@@ -67,8 +67,8 @@ function ChangePassword() {
       setConfirmPassword("");
 
       setTimeout(() => {
-        navigate("/dashboard", { replace: true });
-      }, 1000);
+  window.location.href = "/dashboard";
+}, 1000);
 
     } catch (err) {
       setError(err.message);
