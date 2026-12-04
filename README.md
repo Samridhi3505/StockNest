@@ -1,6 +1,6 @@
-# Warehouse Stock Locator
+# StockNest
 
-Full-stack starter structure for the Warehouse Stock Locator assignment.
+Full-stack starter structure for the Warehouse StockNest.
 
 ## Stack
 - Frontend: React + Vite
