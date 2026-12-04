@@ -60,8 +60,13 @@ if (!process.env.SESSION_SECRET) {
 // 3. MIDDLEWARE
 // =====================================
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://stocknest-1-hy7d.onrender.com"
+];
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || "http://localhost:5173",
+  origin: allowedOrigins,
   credentials: true
 }));
 
@@ -79,12 +84,12 @@ app.use(session({
   resave: false,
   saveUninitialized: false,
   rolling: true,
-  cookie: {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    maxAge: 15 * 60 * 1000
-  }
+ cookie: {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  maxAge: 15 * 60 * 1000
+}
 }));
 
 // =====================================
