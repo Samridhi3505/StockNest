@@ -75,6 +75,7 @@ exports.setupAdmin = async (req, res, next) => {
 // LOGIN
 // ==========================================
 exports.login = async (req, res, next) => {
+    console.log("LOGIN ROUTE HIT:", req.method, req.originalUrl);
   try {
     const { username, password } = req.body;
 

@@ -96,6 +96,13 @@ db.exec(`
       REFERENCES users(id) ON DELETE SET NULL
   );
 `);
+const adminCheck = db.prepare(`
+  SELECT id, username, role
+  FROM users
+`).all();
+
+console.log("DATABASE PATH:", dbPath);
+console.log("REGISTERED USERS:", adminCheck);
 
 console.log("SQLite database connected successfully!");
 
