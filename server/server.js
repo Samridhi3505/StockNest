@@ -122,11 +122,19 @@ app.get("/api/health", (req, res) => {
   }
 });
 
+
 // =====================================
 // 6. API ROUTES
 // =====================================
 
+// DEBUG: Check whether authentication requests reach this server
+app.use("/api/auth", (req, res, next) => {
+  console.log("AUTH REQUEST RECEIVED:", req.method, req.originalUrl);
+  next();
+});
+
 app.use("/api/auth", authRoutes);
+
 app.use("/api/users", userRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/stock", stockRoutes);
