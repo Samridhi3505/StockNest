@@ -275,11 +275,10 @@ exports.logout = (req, res, next) => {
     if (error) return next(error);
 
     res.clearCookie("warehouse.sid", {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: false
-    });
-
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
+});
     res.json({
       success: true,
       message: "Logged out successfully."
