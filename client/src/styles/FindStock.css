@@ -1,0 +1,274 @@
+
+/* FIND STOCK PAGE */
+
+.find-stock-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.find-stock-page .search-panel {
+  padding: 28px;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.12),
+    rgba(34, 211, 238, 0.05)
+  );
+}
+
+.find-stock-page .search-panel h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.find-stock-page .search-panel p {
+  color: #9ca3af;
+  margin-bottom: 22px;
+}
+
+.find-stock-page .search-box {
+  display: flex;
+  gap: 12px;
+  max-width: 850px;
+}
+
+.find-stock-page .search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 18px;
+  color: #f9fafb;
+  background: #0b1020;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.find-stock-page .search-box input:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16);
+}
+
+.find-stock-page .search-box button {
+  padding: 13px 24px;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.find-stock-page .search-box button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3);
+}
+
+/* AUTOCOMPLETE */
+
+.find-stock-page .suggestions {
+  position: relative;
+  z-index: 5;
+  max-width: 850px;
+  margin-top: 8px;
+  overflow: hidden;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  background: #111827;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.find-stock-page .suggestions button {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  text-align: left;
+  color: #e5e7eb;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #273244;
+  cursor: pointer;
+}
+
+.find-stock-page .suggestions button:last-child {
+  border-bottom: none;
+}
+
+.find-stock-page .suggestions button:hover {
+  background: rgba(139, 92, 246, 0.15);
+
+
+}
+
+
+.find-stock-page .search-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.find-stock-page .search-input-wrap input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.find-stock-page .suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  z-index: 100;
+  background: #111827;
+  border: 1px solid #8b5cf6;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.find-stock-page .search-box > button {
+  flex-shrink: 0;
+}
+
+.find-stock-page .suggestions button {
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+  color: #f9fafb;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #273244;
+  cursor: pointer;
+}
+
+.find-stock-page .suggestions button:hover {
+  background: rgba(139, 92, 246, 0.2);
+}
+.find-stock-page .suggestions button.active-suggestion {
+  background: rgba(139, 92, 246, 0.3);
+  color: #ffffff;
+  outline: 2px solid #8b5cf6;
+  outline-offset: -2px;
+}
+
+/* SEARCH RESULTS */
+
+.find-stock-page .results-section {
+  padding: 24px;
+  border: 1px solid #263244;
+  border-radius: 16px;
+  background: #111827;
+}
+
+.find-stock-page .results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.find-stock-page .results-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.find-stock-page .total-quantity {
+  color: #34d399;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.find-stock-page .result-card {
+  margin-bottom: 14px;
+  padding: 18px;
+  border: 1px solid #293548;
+  border-radius: 12px;
+  background: #0b1020;
+  transition: 0.2s ease;
+}
+
+.find-stock-page .result-card:hover {
+  border-color: #8b5cf6;
+  transform: translateY(-2px);
+}
+
+.find-stock-page .result-card h3 {
+  margin: 0 0 12px;
+  color: #f3f4f6;
+}
+
+.find-stock-page .result-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.find-stock-page .result-details span {
+  display: block;
+  color: #9ca3af;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.find-stock-page .result-details strong {
+  color: #e5e7eb;
+  font-size: 14px;
+}
+
+.find-stock-page .quantity-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.12);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* EMPTY STATE */
+
+.find-stock-page .empty-state {
+  padding: 45px 20px;
+  text-align: center;
+  color: #9ca3af;
+  border: 1px dashed #374151;
+  border-radius: 14px;
+}
+
+.find-stock-page .empty-state h3 {
+  color: #e5e7eb;
+  margin-bottom: 8px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .find-stock-page .search-panel,
+  .find-stock-page .results-section {
+    padding: 18px;
+  }
+
+  .find-stock-page .search-box {
+    flex-direction: column;
+  }
+
+  .find-stock-page .search-box button {
+    width: 100%;
+  }
+
+  .find-stock-page .result-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .find-stock-page .results-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

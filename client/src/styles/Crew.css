@@ -1,0 +1,186 @@
+
+/* =====================================
+   CREW MANAGEMENT - PREMIUM DARK THEME
+===================================== */
+
+main > h1 {
+  letter-spacing: -1px;
+}
+
+/* Add User Form */
+
+main > section:first-of-type {
+  background: linear-gradient(145deg, #151d30, #101625);
+  border: 1px solid rgba(148, 163, 184, 0.13);
+}
+
+main > section:first-of-type h2 {
+  color: #e9e5ff;
+  margin-bottom: 22px;
+}
+
+main > section:first-of-type form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+main > section:first-of-type form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+main > section:first-of-type label {
+  color: #c4b5fd;
+  font-size: 13px;
+}
+
+main > section:first-of-type input,
+main > section:first-of-type select {
+  background: #0b1120;
+  border: 1px solid #29344a;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #f1f5f9;
+  transition: all 0.25s ease;
+}
+
+main > section:first-of-type input:focus,
+main > section:first-of-type select:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+  outline: none;
+}
+
+main > section:first-of-type form button {
+  align-self: end;
+  min-height: 44px;
+}
+
+main > section:first-of-type form button[type="submit"] {
+  background: linear-gradient(120deg, #8b5cf6, #6366f1);
+}
+
+/* Team Members Section */
+
+main > section:nth-of-type(2) {
+  background: linear-gradient(145deg, #121a2b, #0e1523);
+}
+
+main > section:nth-of-type(2) h2 {
+  margin-bottom: 22px;
+}
+
+/* Team Table */
+
+main > section:nth-of-type(2) table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.13);
+}
+
+main > section:nth-of-type(2) thead {
+  background: rgba(139, 92, 246, 0.12);
+}
+
+main > section:nth-of-type(2) th {
+  color: #c4b5fd;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 17px 15px;
+  text-align: left;
+}
+
+main > section:nth-of-type(2) td {
+  padding: 16px 15px;
+  color: #cbd5e1;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.09);
+  font-size: 13px;
+}
+
+main > section:nth-of-type(2) tbody tr {
+  background: rgba(255, 255, 255, 0.012);
+  transition: background 0.2s ease;
+}
+
+main > section:nth-of-type(2) tbody tr:hover {
+  background: rgba(139, 92, 246, 0.08);
+}
+
+main > section:nth-of-type(2) tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Role column */
+
+main > section:nth-of-type(2) td:nth-child(3) {
+  color: #a78bfa;
+  font-weight: 600;
+}
+
+/* Action Buttons */
+
+main > section:nth-of-type(2) td button {
+  padding: 8px 12px;
+  margin: 3px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+main > section:nth-of-type(2) td button:first-child {
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  box-shadow: none;
+}
+
+main > section:nth-of-type(2) td button:first-child:hover {
+  background: rgba(99, 102, 241, 0.3);
+}
+
+main > section:nth-of-type(2) td button:last-child {
+  background: rgba(244, 63, 94, 0.12);
+  color: #fda4af;
+  border: 1px solid rgba(244, 63, 94, 0.25);
+  box-shadow: none;
+}
+
+main > section:nth-of-type(2) td button:last-child:hover {
+  background: rgba(244, 63, 94, 0.25);
+}
+
+/* Feedback */
+
+main > p[role="status"] {
+  padding: 13px 16px;
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.22);
+  border-radius: 10px;
+  color: #6ee7b7;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  main > section:first-of-type form {
+    grid-template-columns: 1fr;
+  }
+
+  main > section:first-of-type form button {
+    width: 100%;
+  }
+
+  main > section:nth-of-type(2) {
+    overflow-x: auto;
+  }
+
+  main > section:nth-of-type(2) table {
+    min-width: 600px;
+  }
+}

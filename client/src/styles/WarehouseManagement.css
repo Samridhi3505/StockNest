@@ -1,0 +1,309 @@
+
+/* WAREHOUSE MANAGEMENT PAGE */
+
+.warehouse-management-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #f3f4f6;
+}
+
+.warehouse-management-page h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.warehouse-management-page p {
+  color: #9ca3af;
+}
+
+/* MANAGEMENT FORM */
+
+.warehouse-management-page .warehouse-form-section {
+  padding: 24px;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.10),
+    rgba(34, 211, 238, 0.04)
+  );
+}
+
+.warehouse-management-page .warehouse-form-section h2 {
+  margin: 0 0 20px;
+  font-size: 20px;
+}
+
+.warehouse-management-page .warehouse-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.warehouse-management-page .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.warehouse-management-page .form-group label {
+  color: #d1d5db;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.warehouse-management-page .form-group input,
+.warehouse-management-page .form-group select {
+  width: 100%;
+  padding: 12px 14px;
+  color: #f9fafb;
+  background: #0b1020;
+  border: 1px solid #374151;
+  border-radius: 9px;
+  outline: none;
+}
+
+.warehouse-management-page .form-group input:focus,
+.warehouse-management-page .form-group select:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+/* FORM BUTTONS */
+
+.warehouse-management-page .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  grid-column: 1 / -1;
+  margin-top: 5px;
+}
+
+.warehouse-management-page .primary-btn {
+  padding: 12px 22px;
+  color: white;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  border: none;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.warehouse-management-page .primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(124, 58, 237, 0.25);
+}
+
+.warehouse-management-page .secondary-btn {
+  padding: 12px 20px;
+  color: #d1d5db;
+  background: #273244;
+  border: 1px solid #374151;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+/* STRUCTURE LIST */
+
+.warehouse-management-page .warehouse-list-section {
+  padding: 24px;
+  border: 1px solid #293548;
+  border-radius: 16px;
+  background: #111827;
+}
+
+.warehouse-management-page .warehouse-list-section h2 {
+  margin: 0 0 18px;
+  font-size: 20px;
+}
+
+.warehouse-management-page .warehouse-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.warehouse-management-page .warehouse-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #293548;
+  border-radius: 12px;
+  background: #0b1020;
+  transition: 0.2s ease;
+}
+
+.warehouse-management-page .warehouse-item:hover {
+  border-color: #8b5cf6;
+}
+
+.warehouse-management-page .warehouse-item h3 {
+  margin: 0 0 5px;
+  color: #c4b5fd;
+  font-size: 15px;
+}
+
+.warehouse-management-page .warehouse-item p {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* ITEM ACTIONS */
+
+.warehouse-management-page .item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.warehouse-management-page .edit-btn,
+.warehouse-management-page .delete-btn {
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.warehouse-management-page .edit-btn {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.13);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.warehouse-management-page .delete-btn {
+  color: #fb7185;
+  background: rgba(251, 113, 133, 0.1);
+  border: 1px solid rgba(251, 113, 133, 0.25);
+}
+
+.warehouse-management-page .edit-btn:hover,
+.warehouse-management-page .delete-btn:hover {
+  filter: brightness(1.2);
+}
+
+/* TYPE SELECTOR */
+
+.warehouse-management-page .structure-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.warehouse-management-page .structure-tab {
+  padding: 10px 16px;
+  color: #d1d5db;
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.warehouse-management-page .structure-tab.active {
+  color: #fff;
+  background: rgba(139, 92, 246, 0.2);
+  border-color: #8b5cf6;
+}
+
+/* EMPTY STATE */
+
+.warehouse-management-page .empty-warehouse {
+  padding: 40px 20px;
+  text-align: center;
+  color: #9ca3af;
+  border: 1px dashed #374151;
+  border-radius: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .warehouse-management-page .warehouse-form {
+    grid-template-columns: 1fr;
+  }
+
+  .warehouse-management-page .warehouse-form-section,
+  .warehouse-management-page .warehouse-list-section {
+    padding: 17px;
+  }
+
+  .warehouse-management-page .warehouse-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .warehouse-management-page .form-actions {
+    flex-direction: column;
+  }
+
+  .warehouse-management-page .form-actions button {
+    width: 100%;
+  }
+}
+.delete-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 30, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.delete-modal {
+  background: #fff0f5;
+  color: #40202d;
+  width: 100%;
+  max-width: 420px;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.delete-modal h2 {
+  color: #40202d;
+  margin-top: 0;
+}
+
+.delete-warning {
+  color: #8b174d;
+  font-size: 14px;
+}
+
+.delete-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.cancel-delete,
+.confirm-delete {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.cancel-delete {
+  background: #e5e7eb;
+  color: #333;
+}
+
+.confirm-delete {
+  background: #be185d;
+  color: white;
+}
+
+.confirm-delete:disabled,
+.cancel-delete:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
