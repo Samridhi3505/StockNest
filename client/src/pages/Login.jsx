@@ -53,8 +53,8 @@ if (data.user.mustChangePassword) {
     <div className="auth-page">
       <div className="auth-card">
         <div className="auth-brand">
-          <div className="auth-logo">W</div>
-          <h1>Warehouse Stock Locator</h1>
+          <div className="auth-logo">S</div>
+          <h1>Stock Nest</h1>
           <p>Sign in to manage your warehouse inventory</p>
         </div>
 
