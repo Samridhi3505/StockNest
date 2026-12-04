@@ -48,16 +48,17 @@ function AdminSetup() {
 
       const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error(data.message || "Admin setup failed.");
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.message || "Admin setup failed."
+        );
       }
 
-      // Account and session created successfully.
-      // Reload the application at the dashboard.
       window.location.href = "/dashboard";
 
     } catch (err) {
-      setError(err.message);
+      console.error("Admin setup error:", err);
+      setError(err.message || "Unable to create admin account.");
     } finally {
       setLoading(false);
     }
@@ -68,16 +69,13 @@ function AdminSetup() {
       <div className="auth-card">
         <div className="auth-brand">
           <div className="auth-logo">S</div>
-
           <h1>Initial Admin Setup</h1>
-
           <p>Create the first administrator account</p>
         </div>
 
         <form className="auth-form" onSubmit={handleSetup}>
           <div className="form-group">
             <label>Admin Username</label>
-
             <input
               type="text"
               placeholder="Create username"
@@ -90,7 +88,6 @@ function AdminSetup() {
 
           <div className="form-group">
             <label>Password</label>
-
             <input
               type="password"
               placeholder="Create password"
@@ -103,7 +100,6 @@ function AdminSetup() {
 
           <div className="form-group">
             <label>Confirm Password</label>
-
             <input
               type="password"
               placeholder="Confirm password"
