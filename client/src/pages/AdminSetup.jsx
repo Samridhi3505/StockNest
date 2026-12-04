@@ -1,11 +1,8 @@
 
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import "../styles/Auth.css";
 
 function AdminSetup() {
-  const navigate = useNavigate();
-
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -26,6 +23,11 @@ function AdminSetup() {
       return;
     }
 
+    if (username.trim().length < 3) {
+      setError("Username must contain at least 3 characters.");
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -33,20 +35,27 @@ function AdminSetup() {
         "https://stocknest-a8s5.onrender.com/api/auth/setup-admin",
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json"
+          },
           credentials: "include",
-          body: JSON.stringify({ username, password })
+          body: JSON.stringify({
+            username: username.trim(),
+            password
+          })
         }
       );
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Admin setup failed");
+        throw new Error(data.message || "Admin setup failed.");
       }
 
-      navigate("/dashboard");
-      window.location.reload();
+      // Account and session created successfully.
+      // Reload the application at the dashboard.
+      window.location.href = "/dashboard";
+
     } catch (err) {
       setError(err.message);
     } finally {
@@ -59,13 +68,16 @@ function AdminSetup() {
       <div className="auth-card">
         <div className="auth-brand">
           <div className="auth-logo">S</div>
+
           <h1>Initial Admin Setup</h1>
+
           <p>Create the first administrator account</p>
         </div>
 
         <form className="auth-form" onSubmit={handleSetup}>
           <div className="form-group">
             <label>Admin Username</label>
+
             <input
               type="text"
               placeholder="Create username"
@@ -78,6 +90,7 @@ function AdminSetup() {
 
           <div className="form-group">
             <label>Password</label>
+
             <input
               type="password"
               placeholder="Create password"
@@ -90,18 +103,26 @@ function AdminSetup() {
 
           <div className="form-group">
             <label>Confirm Password</label>
+
             <input
               type="password"
               placeholder="Confirm password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
+              minLength={8}
               required
             />
           </div>
 
-          {error && <div className="auth-error">{error}</div>}
+          {error && (
+            <div className="auth-error">{error}</div>
+          )}
 
-          <button className="auth-submit" type="submit" disabled={loading}>
+          <button
+            className="auth-submit"
+            type="submit"
+            disabled={loading}
+          >
             {loading ? "Creating account..." : "Create Admin Account"}
           </button>
         </form>
