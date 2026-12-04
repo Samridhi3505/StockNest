@@ -1,11 +1,8 @@
 
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import "../styles/Auth.css";
 
 function Login() {
-  const navigate = useNavigate();
-
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -31,20 +28,25 @@ function Login() {
 
       const data = await response.json();
 
-      if (!response.ok) {
+      if (!response.ok || !data.success) {
         throw new Error(data.message || "Login failed");
       }
 
-      // Redirect according to password status
-if (data.user.mustChangePassword) {
-  window.location.href = "/change-password";
-} else {
-  window.location.href = "/dashboard";
-}
+      const mustChangePassword =
+        data.user?.mustChangePassword ??
+        data.user?.must_change_password ??
+        data.mustChangePassword ??
+        false;
+
+      if (mustChangePassword) {
+        window.location.href = "/change-password";
+      } else {
+        window.location.href = "/dashboard";
+      }
 
     } catch (err) {
-      setError(err.message);
-    } finally {
+      console.error("Login error:", err);
+      setError(err.message || "Unable to login. Please try again.");
       setLoading(false);
     }
   };
