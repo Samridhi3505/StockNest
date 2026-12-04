@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import "../styles/History.css";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://stocknest-a8s5.onrender.com/api";
 
 function History() {
   const [history, setHistory] = useState([]);

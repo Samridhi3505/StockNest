@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import "../styles/Crew.css";
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://stocknest-a8s5.onrender.com/api";
 
 function Crew() {
   const [users, setUsers] = useState([]);

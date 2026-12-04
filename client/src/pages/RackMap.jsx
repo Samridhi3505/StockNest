@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import "../styles/RackMap.css";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://stocknest-a8s5.onrender.com/api";
 
 function RackMap() {
   const [searchParams] = useSearchParams();

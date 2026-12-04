@@ -24,8 +24,8 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-Backend: http://localhost:5000  
-Health check: http://localhost:5000/api/health
+Backend: https://stocknest-a8s5.onrender.com  
+Health check: https://stocknest-a8s5.onrender.com/api/health
 
 ### 2. Frontend
 Open a second terminal:

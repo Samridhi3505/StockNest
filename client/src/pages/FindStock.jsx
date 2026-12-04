@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/FindStock.css";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://stocknest-a8s5.onrender.com/api";
 
 function FindStock() {
   const navigate = useNavigate();

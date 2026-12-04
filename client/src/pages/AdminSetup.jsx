@@ -30,7 +30,7 @@ function AdminSetup() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/setup-admin",
+        "https://stocknest-a8s5.onrender.com/api/auth/setup-admin",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

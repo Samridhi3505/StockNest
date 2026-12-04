@@ -21,7 +21,7 @@ import WarehouseManagement from "./pages/WarehouseManagement";
 import AdminSetup from "./pages/AdminSetup";
 import Login from "./pages/Login";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://stocknest-a8s5.onrender.com/api";
 
 // Normalize role names
 function normalizeRole(role) {
